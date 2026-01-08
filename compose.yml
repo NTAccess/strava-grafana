@@ -1,0 +1,16 @@
+services:
+  grafana:
+    image: grafana/grafana:latest
+    secrets:
+      - strava_client_id_secret
+    ports:
+      - "3000:3000"
+    environment:
+      GF_PANELS_ENABLE_ALPHA: "true"
+      STRAVA_CLIENT_ID: "194795"
+      GF_INSTALL_PLUGINS: grafana-strava-datasource
+      GF_FEATURE_TOGGLES_ENABLE: externalServiceAccounts
+      STRAVA_CLIENT_SECRET_FILE: /run/secrets/strava_client_id_secret
+secrets:
+  strava_client_id_secret:
+    external: true
